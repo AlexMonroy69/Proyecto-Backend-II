@@ -1,21 +1,28 @@
 package co.backendII.domain.models;
 
-import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 
-public final class Course {
+public class Course {
 
     private Long id;
     private String code;
     private String name;
     private String description;
     private Integer maxCapacity;
+    private List<Enrollment> enrollments;
+
+    public Course() {
+        this.enrollments = new ArrayList<>();
+    }
 
     public Course(Long id, String code, String name, String description, Integer maxCapacity) {
-        setCode(code);
-        setName(name);
-        setDescription(description);
-        setMaxCapacity(maxCapacity);
         this.id = id;
+        this.code = code;
+        this.name = name;
+        this.description = description;
+        this.maxCapacity = maxCapacity;
+        this.enrollments = new ArrayList<>();
     }
 
     public Long getId() {
@@ -31,10 +38,7 @@ public final class Course {
     }
 
     public void setCode(String code) {
-        if (code == null || code.isBlank()) {
-            throw new IllegalArgumentException("Course code cannot be empty");
-        }
-        this.code = code.trim().toUpperCase();
+        this.code = code;
     }
 
     public String getName() {
@@ -42,10 +46,7 @@ public final class Course {
     }
 
     public void setName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Course name cannot be empty");
-        }
-        this.name = name.trim();
+        this.name = name;
     }
 
     public String getDescription() {
@@ -53,7 +54,7 @@ public final class Course {
     }
 
     public void setDescription(String description) {
-        this.description = description == null ? "" : description.trim();
+        this.description = description;
     }
 
     public Integer getMaxCapacity() {
@@ -61,27 +62,26 @@ public final class Course {
     }
 
     public void setMaxCapacity(Integer maxCapacity) {
-        if (maxCapacity == null || maxCapacity <= 0) {
-            throw new IllegalArgumentException("Max capacity must be greater than zero");
-        }
         this.maxCapacity = maxCapacity;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Course course)) return false;
-        return Objects.equals(id, course.id);
+    public List<Enrollment> getEnrollments() {
+        return enrollments;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id);
+    public void setEnrollments(List<Enrollment> enrollments) {
+        this.enrollments = enrollments;
     }
 
     @Override
     public String toString() {
-        return "Course{id=%d, code='%s', name='%s', maxCapacity=%d}"
-                .formatted(id, code, name, maxCapacity);
+
+        return "Course{" +
+                "id=" + id +
+                ", code='" + code + '\'' +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", maxCapacity=" + maxCapacity +
+                '}';
     }
 }

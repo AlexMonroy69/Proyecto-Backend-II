@@ -1,10 +1,11 @@
 package co.backendII.application.Exceptions;
 
-public class EnrollmentNotFoundException extends BusinessException {
+public class EnrollmentNotFoundException extends RuntimeException {
+    public EnrollmentNotFoundException(String message) {
+        super(message);
 
-    private static final long serialVersionUID = 1L;
-
-    public EnrollmentNotFoundException(Long id) {
-        super("Enrollment not found: " + id);
+    }
+    public EnrollmentNotFoundException(String message, Throwable cause) {
+        super(message, cause);
     }
 }

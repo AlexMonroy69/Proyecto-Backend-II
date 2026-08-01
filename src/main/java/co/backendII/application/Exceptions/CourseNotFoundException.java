@@ -1,10 +1,11 @@
 package co.backendII.application.Exceptions;
 
-public class CourseNotFoundException extends BusinessException {
+public class CourseNotFoundException extends RuntimeException {
+    public CourseNotFoundException(String message) {
+        super(message);
 
-    private static final long serialVersionUID = 1L;
-
-    public CourseNotFoundException(Long id) {
-        super("Course not found: " + id);
+    }
+    public CourseNotFoundException(String message, Throwable cause) {
+        super(message, cause);
     }
 }

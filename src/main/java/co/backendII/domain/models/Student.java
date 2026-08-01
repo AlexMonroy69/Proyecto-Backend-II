@@ -1,26 +1,29 @@
 package co.backendII.domain.models;
 
 import java.time.LocalDate;
-import java.util.Objects;
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.List;
 
-public final class Student {
-
-    private static final Pattern EMAIL_PATTERN =
-            Pattern.compile("^[\\w.+-]+@[\\w-]+\\.[a-zA-Z]{2,}$");
+public class Student {
 
     private Long id;
     private String firstName;
     private String lastName;
     private String email;
     private LocalDate birthDate;
+    private List<Enrollment> enrollments;
+
+    public Student() {
+        this.enrollments = new ArrayList<>();
+    }
 
     public Student(Long id, String firstName, String lastName, String email, LocalDate birthDate) {
-        setFirstName(firstName);
-        setLastName(lastName);
-        setEmail(email);
-        setBirthDate(birthDate);
         this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.birthDate = birthDate;
+        this.enrollments = new ArrayList<>();
     }
 
     public Long getId() {
@@ -36,10 +39,7 @@ public final class Student {
     }
 
     public void setFirstName(String firstName) {
-        if (firstName == null || firstName.isBlank()) {
-            throw new IllegalArgumentException("First name cannot be empty");
-        }
-        this.firstName = firstName.trim();
+        this.firstName = firstName;
     }
 
     public String getLastName() {
@@ -47,10 +47,7 @@ public final class Student {
     }
 
     public void setLastName(String lastName) {
-        if (lastName == null || lastName.isBlank()) {
-            throw new IllegalArgumentException("Last name cannot be empty");
-        }
-        this.lastName = lastName.trim();
+        this.lastName = lastName;
     }
 
     public String getEmail() {
@@ -58,10 +55,7 @@ public final class Student {
     }
 
     public void setEmail(String email) {
-        if (email == null || !EMAIL_PATTERN.matcher(email).matches()) {
-            throw new IllegalArgumentException("Invalid email format");
-        }
-        this.email = email.trim();
+        this.email = email;
     }
 
     public LocalDate getBirthDate() {
@@ -69,31 +63,25 @@ public final class Student {
     }
 
     public void setBirthDate(LocalDate birthDate) {
-        if (birthDate == null || birthDate.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Birth date must be a valid past date");
-        }
         this.birthDate = birthDate;
     }
 
-    public String getFullName() {
-        return firstName + " " + lastName;
+    public List<Enrollment> getEnrollments() {
+        return enrollments;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Student student)) return false;
-        return Objects.equals(id, student.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id);
+    public void setEnrollments(List<Enrollment> enrollments) {
+        this.enrollments = enrollments;
     }
 
     @Override
     public String toString() {
-        return "Student{id=%d, firstName='%s', lastName='%s', email='%s', birthDate=%s}"
-                .formatted(id, firstName, lastName, email, birthDate);
+        return "Student{" +
+                "id=" + id +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", email='" + email + '\'' +
+                ", birthDate=" + birthDate +
+                '}';
     }
 }

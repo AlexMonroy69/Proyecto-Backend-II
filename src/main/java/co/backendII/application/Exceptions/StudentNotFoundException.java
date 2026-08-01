@@ -1,10 +1,10 @@
 package co.backendII.application.Exceptions;
 
-public class StudentNotFoundException extends BusinessException {
-
-    private static final long serialVersionUID = 1L;
-
-    public StudentNotFoundException(Long id) {
-        super("Student not found: " + id);
+public class StudentNotFoundException extends RuntimeException {
+    public StudentNotFoundException(String message) {
+        super(message);
+    }
+    public StudentNotFoundException(String message, Throwable cause) {
+        super(message, cause);
     }
 }
